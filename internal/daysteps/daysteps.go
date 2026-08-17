@@ -30,16 +30,19 @@ func parsePackage(data string) (int, time.Duration, error) {
 	if steps <= 0 {
 		return 0, 0, errors.New("количество шагов должно быть больше нуля")
 	}
-	time, err := time.ParseDuration(vals[1])
+	duration, err := time.ParseDuration(vals[1])
 	if err != nil {
 		return 0, 0, err
 	}
-	return steps, time, nil
+	if duration <= 0 {
+		return 0, 0, errors.New("продолжительность прогулки должна быть больше нуля")
+	}
+	return steps, duration, nil
 }
 
 func DayActionInfo(data string, weight, height float64) string {
 	// TODO: реализовать функцию
-	steps, time, err := parsePackage(data)
+	steps, duration, err := parsePackage(data)
 	if err != nil {
 		fmt.Println(err)
 		return ""
@@ -51,7 +54,7 @@ func DayActionInfo(data string, weight, height float64) string {
 	}
 	distanceInM := float64(steps) * stepLength
 	distanceInKm := distanceInM / float64(mInKm)
-	walkingSpentCalories, err := spentcalories.WalkingSpentCalories(steps, weight, height, time)
+	walkingSpentCalories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
 	if err != nil { // Эту проверку делать не просили, но я решил включить её в код
 		fmt.Println(err)
 		return ""

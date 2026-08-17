@@ -35,6 +35,9 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	if err != nil {
 		return 0, "", 0, err
 	}
+	if duration <= 0 {
+		return 0, "", 0, errors.New("продолжительность активности должна быть больше нуля")
+	}
 	return steps, vals[1], duration, nil
 }
 
