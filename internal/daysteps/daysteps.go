@@ -18,7 +18,6 @@ const (
 )
 
 func parsePackage(data string) (int, time.Duration, error) {
-	// TODO: реализовать функцию
 	vals := strings.Split(data, ",")
 	if len(vals) != 2 {
 		return 0, 0, errors.New("введено не 2 значения")
@@ -41,21 +40,15 @@ func parsePackage(data string) (int, time.Duration, error) {
 }
 
 func DayActionInfo(data string, weight, height float64) string {
-	// TODO: реализовать функцию
 	steps, duration, err := parsePackage(data)
 	if err != nil {
 		fmt.Println(err)
 		return ""
 	}
-	// До этой проверки программа не дойдёт,
-	// так как при steps <= 0 вернётся ошибка из parsePackage() в условии выше
-	if steps <= 0 {
-		return ""
-	}
 	distanceInM := float64(steps) * stepLength
 	distanceInKm := distanceInM / float64(mInKm)
 	walkingSpentCalories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
-	if err != nil { // Эту проверку делать не просили, но я решил включить её в код
+	if err != nil {
 		fmt.Println(err)
 		return ""
 	}
