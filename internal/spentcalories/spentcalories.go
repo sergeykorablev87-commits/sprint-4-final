@@ -112,6 +112,6 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 	}
 	meanSpeed := meanSpeed(steps, height, duration)
 	durationInMinutes := duration.Minutes()
-	calories := (weight * meanSpeed * durationInMinutes) / float64(minInH)
+	calories := (weight * meanSpeed * durationInMinutes) / minInH
 	return calories * walkingCaloriesCoefficient, nil
 }
